@@ -1,0 +1,11 @@
+apple
+apple
+apple
+banana
+banana
+banana
+cherry
+date
+elderberry
+fig
+new line

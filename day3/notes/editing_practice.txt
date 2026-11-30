@@ -1,0 +1,12 @@
+cd ~/internship/day3/data
+
+grep "apple" fruits.txt              # lines containing apple
+grep -i "APPLE" fruits.txt           # case-insensitive
+grep -n "banana" fruits.txt          # show line numbers
+grep -c "apple" fruits.txt           # count matching lines
+grep -v "apple" fruits.txt           # lines NOT containing apple
+grep -w "fig" fruits.txt             # whole-word match
+grep -r "kernel" ~/internship/day3   # recursive search
+grep -E "apple|banana" fruits.txt    # extended regex (OR)
+grep "^a" fruits.txt                 # lines starting with a
+grep "e$" fruits.txt                 # lines ending with e

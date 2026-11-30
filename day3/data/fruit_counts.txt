@@ -1,0 +1,6 @@
+      3 banana
+      3 apple
+      1 fig
+      1 elderberry
+      1 date
+      1 cherry

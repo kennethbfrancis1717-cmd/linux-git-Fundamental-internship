@@ -1,0 +1,6 @@
+Linux is a family of open-source Unix-like operating systems.
+The kernel is the core component that manages hardware.
+The shell is the interface between the user and the kernel.
+Bash is the most common shell on Linux systems.
+Files and directories are organized in a single tree starting at root.
+

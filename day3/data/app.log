@@ -1,0 +1,29 @@
+2026-11-27 10:00:01 INFO  User login successful user=alice
+2026-11-27 10:00:05 INFO  Page loaded /dashboard
+2026-11-27 10:00:12 ERROR Database connection timeout
+2026-11-27 10:00:15 INFO  User login successful user=bob
+2026-11-27 10:00:20 WARN  Slow query detected duration=2.3s
+2026-11-27 10:00:25 INFO  Page loaded /settings
+2026-11-27 10:00:30 ERROR Failed to send email
+2026-11-27 10:00:35 INFO  User logout user=alice
+2026-11-27 10:00:40 INFO  User login successful user=charlie
+2026-11-27 10:00:45 ERROR Disk space low
+2026-11-27 10:00:50 INFO  Page loaded /reports
+2026-11-27 10:00:55 WARN  Deprecated API called
+2026-11-27 10:01:00 INFO  User login successful user=alice
+2026-11-27 10:01:05 ERROR Database connection timeout
+2026-11-27 10:01:10 INFO  Page loaded /dashboard
+2026-11-27 10:01:15 INFO  User logout user=bob
+2026-11-27 10:01:20 ERROR Failed to send email
+2026-11-27 10:01:25 INFO  User login successful user=dave
+2026-11-27 10:01:30 WARN  Slow query detected duration=4.1s
+2026-11-27 10:01:35 INFO  Page loaded /settings
+2026-11-27 10:01:40 ERROR Disk space low
+2026-11-27 10:01:45 INFO  User logout user=charlie
+2026-11-27 10:01:50 INFO  User login successful user=alice
+2026-11-27 10:01:55 ERROR Database connection timeout
+2026-11-27 10:02:00 INFO  Page loaded /reports
+2026-11-27 10:02:05 WARN  Deprecated API called
+2026-11-27 10:02:10 ERROR Failed to send email
+2026-11-27 10:02:15 INFO  User logout user=dave
+2026-11-27 10:02:20 ERROR Disk space low
