@@ -1,0 +1,16 @@
+Script started on 2026-11-27 14:22:42+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+[?2004h]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [7mwhoami[27m
+[7mpwd[27m
+[7muname -a[27m
+[7mdate +%F[27m[A[A[A]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ whoami
+pwd
+uname -a
+date +%F
+[?2004lkenneth1717
+/home/kenneth1717/internship/day1
+Linux KennethIm-par 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+2026-11-27
+[?2004h]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [K]0;kenneth1717@KennethIm-par: ~/internship/day1[01;32mkenneth1717@KennethIm-par[00m:[01;34m~/internship/day1[00m$ [7mexit[27m[1Pexi[K[K[K[7mexit[27mexit
+[?2004lexit
+
+Script done on 2026-11-27 14:24:09+00:00 [COMMAND_EXIT_CODE="0"]
