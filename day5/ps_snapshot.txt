@@ -1,0 +1,15 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.1  0.1  24576 15428 ?        Ss   16:15   0:00 /sbin/init
+root           2  0.0  0.0   3180  2204 hvc0     Sl+  16:15   0:00 /init
+root           6  0.0  0.0   3224  2152 hvc0     Sl+  16:15   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          46  0.0  0.2  50400 16808 ?        S<s  16:15   0:00 /usr/lib/systemd/systemd-journald
+systemd+      78  0.0  0.1  22432 14448 ?        Ss   16:15   0:00 /usr/lib/systemd/systemd-resolved
+root          84  0.0  0.1  35364 12324 ?        Ss   16:15   0:00 /usr/lib/systemd/systemd-udevd
+root         107  0.0  0.0   2888  2016 ?        Ss   16:15   0:00 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+root         108  0.0  0.0   4472  3168 ?        Ss   16:15   0:00 /usr/sbin/cron -f -P
+message+     109  0.0  0.0   8828  5404 ?        Ss   16:15   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+root         121  0.0  0.3  44116 29856 ?        Ss   16:15   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root         160  0.0  0.1  18444  9424 ?        Ss   16:15   0:00 /usr/lib/systemd/systemd-logind
+root         165  0.0  0.1 1792300 15216 ?       Ssl  16:15   0:00 /usr/libexec/wsl-pro-service
+root         192  0.0  0.0   5492  2796 tty1     Ss+  16:15   0:00 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d - linux
+syslog       193  0.0  0.0 220548  6004 ?        Ssl  16:15   0:00 /usr/sbin/rsyslogd -n -iNONE

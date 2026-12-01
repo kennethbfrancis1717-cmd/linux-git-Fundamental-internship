@@ -1,0 +1,16 @@
+● cron.service - Regular background program processing daemon
+     Loaded: loaded (/usr/lib/systemd/system/cron.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-01 16:36:52 UTC; 1min 57s ago
+ Invocation: 3dd56da4e129434b8e29333eb3af46bd
+       Docs: man:cron(8)
+   Main PID: 1110 (cron)
+      Tasks: 1 (limit: 9352)
+     Memory: 460K (peak: 1.7M)
+        CPU: 7ms
+     CGroup: /system.slice/cron.service
+             └─1110 /usr/sbin/cron -f -P
+
+Dec 01 16:36:52 KennethIm-par systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 01 16:36:52 KennethIm-par (cron)[1110]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 01 16:36:52 KennethIm-par cron[1110]: (CRON) INFO (pidfile fd = 3)
+Dec 01 16:36:52 KennethIm-par cron[1110]: (CRON) INFO (Skipping @reboot jobs -- not system startup)

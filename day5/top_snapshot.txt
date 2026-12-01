@@ -1,0 +1,20 @@
+top - 16:24:37 up 9 min,  1 user,  load average: 0.03, 0.02, 0.00
+Tasks:  26 total,   1 running,  25 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7804.6 total,   6564.0 free,    557.4 used,    835.3 buff/cache     
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   7247.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   24576  15428  11464 S   0.0   0.2   0:00.62 systemd
+      2 root      20   0    3180   2204   2072 S   0.0   0.0   0:00.01 init-sy+
+      6 root      20   0    3224   2152   2008 S   0.0   0.0   0:00.07 init
+     46 root      19  -1   50400  16808  15532 S   0.0   0.2   0:00.18 systemd+
+     78 systemd+  20   0   22432  14448  11956 S   0.0   0.2   0:00.07 systemd+
+     84 root      20   0   35364  12324   9232 S   0.0   0.2   0:00.31 systemd+
+    107 root      20   0    2888   2016   1884 S   0.0   0.0   0:00.04 chronyd+
+    108 root      20   0    4472   3168   2924 S   0.0   0.0   0:00.01 cron
+    109 message+  20   0    8828   5404   4740 S   0.0   0.1   0:00.06 dbus-da+
+    121 root      20   0   44116  29856  14716 S   0.0   0.4   0:00.31 network+
+    160 root      20   0   18444   9424   8168 S   0.0   0.1   0:00.09 systemd+
+    165 root      20   0 1792300  15216  12612 S   0.0   0.2   0:00.11 wsl-pro+
+    192 root      20   0    5492   2796   2608 S   0.0   0.0   0:00.00 agetty
