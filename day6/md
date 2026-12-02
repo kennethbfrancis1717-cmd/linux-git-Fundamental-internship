@@ -1,0 +1,357 @@
+# Day 6 — Networking and Package Management
+
+> A beginner-friendly, step-by-step guide. Every command comes with **what it does** and **how to read the result**, so you understand what you are doing and can explain it to your mentor.
+
+**Learning objective:** Use common network diagnostics and install software safely.
+**Daily deliverable:** Network troubleshooting worksheet and package installation record.
+**Working directory:** `~/internship/day6`
+**Assumed system:** Ubuntu/Debian (uses `apt`). Check yours in the setup step below.
+
+---
+
+## Quick Glossary (read this first)
+
+| Word | Simple meaning |
+|---|---|
+| **IP address** | The "home address" of a device on a network (e.g. `172.20.10.5`) |
+| **Interface** | A network connection point on your computer (e.g. `eth0`, `wlan0`) |
+| **Loopback (`lo`)** | A connection to yourself. Address is always `127.0.0.1` |
+| **MAC address** | The permanent hardware ID of a network card |
+| **Subnet (`/24`, `/20`)** | The size of your local neighbourhood of addresses |
+| **Gateway / router** | The "exit door" of your local network towards the internet |
+| **Routing table** | A list of rules: "to reach X, send packets through Y" |
+| **DNS** | The internet's phone book: turns names (google.com) into IP addresses |
+| **Latency** | How long a message takes to go and come back (in ms) |
+| **Packet loss** | Percentage of messages that never came back (0% is healthy) |
+| **HTTP status code** | A number from a web server: 200 = OK, 404 = not found, 500 = server error |
+| **Package** | Software bundled with its information and dependencies |
+| **Repository** | An online store of trusted packages |
+| **Package manager (`apt`)** | The tool that downloads, verifies, installs, and updates packages |
+
+---
+
+## Setup
+
+```bash
+cd ~/internship
+mkdir day6 && cd day6
+pwd
+cat /etc/os-release
+```
+
+**What it does:** Creates today's folder, moves into it, and shows which Linux distribution you use.
+**Why it matters:** The distribution decides which package manager you use (`apt` for Ubuntu/Debian, `dnf` for Fedora/RHEL, `pacman` for Arch).
+
+---
+
+## Hour 1 — Interfaces, addresses, and routes
+
+**Big picture:** Your computer connects to a network through an **interface**. Each interface has an **IP address**. To reach anything outside your local network, packets are sent to the **gateway (router)** following the **routing table**.
+
+Think of it like posting a letter: your IP is your home address, the gateway is the post office, and the routing table is the list of instructions about where each letter should go.
+
+### Step 1: See interfaces and IP addresses
+```bash
+ip addr
+ip -br addr
+ip link
+```
+**What it does:** Lists your network interfaces and their addresses. `-br` means *brief* (one line per interface).
+
+**How to read it:**
+- `lo` is loopback, always `127.0.0.1` ("this computer").
+- `eth0` (or similar) is your real connection.
+- `inet 172.x.x.x/20` is your IPv4 address, and `/20` is the subnet size.
+- `inet6` is the IPv6 address.
+- `state UP` means the interface is active.
+- `link/ether` is the MAC address.
+
+### Step 2: See routes
+```bash
+ip route
+ip route get 8.8.8.8
+```
+**What it does:** Shows the routing table, and which path would be used to reach `8.8.8.8` (a Google DNS server).
+
+**How to read it:**
+- `default via 172.x.x.1 dev eth0` means "anything not local goes to this gateway".
+- Lines with `scope link` are your local network, reached directly.
+
+### Step 3: Other basics
+```bash
+hostname
+hostname -I
+cat /etc/resolv.conf
+```
+**What it does:** Shows your computer's name, its IP address(es), and which **DNS server** it uses (needed in Hour 2).
+
+### Evidence
+```bash
+{ ip -br addr; echo; ip route; echo; cat /etc/resolv.conf; } > network_info.txt
+```
+**What it does:** Runs the three commands and saves all their output into one file.
+
+---
+
+## Hours 2–3 — Connectivity, DNS, and downloading a test page
+
+### Hour 2, Part A: Test connectivity with ping
+
+**Big picture:** Troubleshoot from the inside out, like checking a broken lamp: *plug → wall socket → fuse box → power station.* Where the test first fails tells you where the problem is.
+
+```bash
+ping -c 4 127.0.0.1            # 1. my own network system
+ping -c 4 <gateway-IP>         # 2. my router (IP from `ip route`)
+ping -c 4 8.8.8.8              # 3. the internet, by IP address
+ping -c 4 google.com           # 4. the internet, by name (needs DNS)
+```
+**What it does:** `ping` sends small test messages and waits for replies. `-c 4` means "send 4, then stop".
+
+**How to read it:**
+- `time=12 ms` is the latency. Lower is better.
+- `0% packet loss` is healthy.
+
+**What a failure tells you:**
+
+| Result | Likely problem |
+|---|---|
+| Test 2 fails | Local network or router |
+| Test 3 works but test 4 fails | **DNS** problem |
+| All fail | No connection at all |
+
+Note: some networks (including WSL, cloud, and company networks) block ping. If ping fails but websites open, write that in your worksheet.
+
+### Hour 2, Part B: DNS lookups
+
+```bash
+which nslookup dig || sudo apt install -y dnsutils
+nslookup google.com
+dig google.com
+dig +short google.com
+dig google.com MX
+dig @8.8.8.8 google.com
+```
+**What it does:**
+- `nslookup` and `dig` ask a DNS server to translate a name into an IP.
+- `+short` prints just the answer.
+- `MX` asks for the mail servers.
+- `@8.8.8.8` asks a specific DNS server (Google's) instead of your default.
+
+**How to read it:**
+- `ANSWER SECTION` contains the result and the **TTL** (how many seconds the answer may be remembered).
+- `A` record = IPv4 address, `AAAA` = IPv6 address, `MX` = mail server.
+- `status: NOERROR` = success; `NXDOMAIN` = name does not exist.
+- `Query time` = how fast the DNS server answered.
+
+### Hour 3: Download a public test page with curl and wget
+
+**Big picture:** `curl` and `wget` are like a web browser with no screen. If they can fetch a page, then your network, DNS, and connection to the web server are all working.
+
+```bash
+curl https://example.com
+curl -I https://example.com
+curl -s -o example.html https://example.com
+curl -v https://example.com 2>&1 | head -30
+curl -w "HTTP %{http_code} in %{time_total}s\n" -o /dev/null -s https://example.com
+wget https://example.com -O example_wget.html
+ls -l example*.html
+head -15 example.html
+```
+**What the options mean:**
+
+| Option | Meaning |
+|---|---|
+| `-I` | Show headers only (the page's "label") |
+| `-s` | Silent (no progress bar) |
+| `-o file` | Save the output into a file |
+| `-v` | Verbose: show each step of the connection |
+| `-w` | Print custom info after the transfer (here: status code and time) |
+| `-O file` (wget) | Save under this file name |
+
+**How to read the result:**
+- `200` = OK, `301/302` = redirect, `404` = not found, `500` = server error.
+- `Content-Type: text/html` tells you the returned data is a web page.
+
+`example.com` is a safe public page made specifically for testing.
+
+### Evidence
+```bash
+{ ping -c 4 8.8.8.8; echo; dig +short google.com; echo; curl -I https://example.com; } > connectivity_tests.txt 2>&1
+```
+
+---
+
+## Hour 4 — Package repositories and update/install commands
+
+**Big picture:** A **package** is software bundled up for easy installation. A **repository** is an online store of packages that your distribution trusts. A **package manager** (`apt`) downloads from the repository, checks the signature, and installs the software together with anything it depends on. This is much safer than downloading random installers from the web.
+
+### Step 1: Look at your repositories
+```bash
+cat /etc/apt/sources.list 2>/dev/null | head
+ls /etc/apt/sources.list.d/
+cat /etc/apt/sources.list.d/*.sources 2>/dev/null | head -20
+```
+**What it does:** Shows where `apt` gets software from (on Ubuntu, usually `archive.ubuntu.com`).
+
+### Step 2: Explore packages (these change nothing)
+```bash
+apt --version
+apt list --installed | head -10
+apt search tree | head
+apt show tree
+apt policy tree
+```
+**What it does:**
+- `apt search` finds packages by keyword.
+- `apt show` gives details about a package.
+- `apt policy` shows the installed version, the available version, and which repository it comes from.
+
+### Step 3: The key commands
+
+| Command | Meaning |
+|---|---|
+| `sudo apt update` | Refresh the **list** of available packages (installs nothing) |
+| `sudo apt upgrade` | Upgrade **already installed** packages to newer versions |
+| `sudo apt install <pkg>` | Install a package and its dependencies |
+| `sudo apt remove <pkg>` | Remove the package but keep its configuration files |
+| `sudo apt purge <pkg>` | Remove the package and its configuration files |
+| `dpkg -l <pkg>` | Check whether a package is installed |
+| `dpkg -L <pkg>` | List the files a package installed |
+
+### Step 4: Update the package list
+```bash
+sudo apt update
+```
+**What it does:** Downloads the latest catalogue from the repositories.
+**Remember:** `update` refreshes the *list*. `upgrade` actually *changes software*. Always run `update` before `install`.
+
+### Equivalents on other distributions (for your notes)
+
+| Distribution | Install command |
+|---|---|
+| Ubuntu / Debian | `apt install` |
+| Fedora / RHEL | `dnf install` |
+| Arch | `pacman -S` |
+| openSUSE | `zypper install` |
+
+---
+
+## Hour 5 — Lab: install a permitted utility and verify its version
+
+I use **`tree`**, a small, safe tool that draws folder structures. If your mentor named a different allowed tool (e.g. `htop`, `jq`), use that one instead.
+
+### Step 1: Check before installing
+```bash
+which tree
+apt policy tree
+```
+**What it does:** `which` prints the location if the program exists; no output means it is not installed. `apt policy` shows the version that would be installed.
+
+### Step 2: Install
+```bash
+sudo apt update
+sudo apt install -y tree
+```
+**What it does:** Installs `tree`. `-y` automatically answers "yes" to the confirmation question. Read the output: it shows the package size and any extra dependencies.
+
+### Step 3: Verify
+```bash
+which tree
+tree --version
+dpkg -l tree
+dpkg -L tree | head
+tree ~/internship -L 1
+```
+**How to read it:**
+- `which tree` should print `/usr/bin/tree`.
+- `tree --version` shows the installed version.
+- In `dpkg -l tree`, `ii` at the start of the line means "installed correctly".
+- `dpkg -L tree` lists the files the package placed on your system.
+- The last command uses the tool to prove it works.
+
+### Step 4 (optional): Show the full lifecycle
+```bash
+sudo apt remove -y tree
+which tree
+sudo apt install -y tree
+```
+**What it does:** Removes the tool, confirms it is gone, then reinstalls it.
+
+### Evidence: package installation record
+```bash
+{ date; apt policy tree; echo; tree --version; echo; dpkg -l tree; } > package_record.txt
+```
+
+---
+
+## Hour 6 — Review, learning log, evidence, and submission
+
+### Deliverable 1: Network troubleshooting worksheet
+
+Create `network_worksheet.md` and fill the **Actual result** column with what you really saw.
+
+| Test | Command | Expected | Actual result | What it proves |
+|---|---|---|---|---|
+| Interface and IP | `ip -br addr` | Interface UP with an IP | _fill in_ | Network adapter is configured |
+| Route | `ip route` | `default via` gateway | _fill in_ | Traffic has a path out |
+| Loopback | `ping -c 4 127.0.0.1` | 0% loss | _fill in_ | TCP/IP system works |
+| Gateway | `ping -c 4 <gateway>` | Replies | _fill in_ | Local network is OK |
+| Internet by IP | `ping -c 4 8.8.8.8` | Replies | _fill in_ | Internet is reachable |
+| DNS | `dig +short google.com` | An IP address | _fill in_ | Names can be resolved |
+| HTTP | `curl -I https://example.com` | `200` | _fill in_ | Web access works end to end |
+
+**"If it fails" guide (add to the worksheet):**
+1. Gateway ping fails → problem in the local network or router.
+2. IP ping works but name ping fails → DNS problem.
+3. DNS works but `curl` fails → firewall, proxy, or web server problem.
+
+### Deliverable 2: Package installation record
+
+Use `package_record.txt` from Hour 5, and add a short note with: the tool installed, the version, the repository it came from, and the commands you used.
+
+### Learning log
+
+Create `learning_log.md` with 3 to 5 short lines:
+1. What IP address, gateway, DNS, and routing do.
+2. Why I test in layers (local, gateway, internet by IP, internet by name).
+3. The difference between `apt update` and `apt upgrade`.
+4. One mistake or surprise I had today (for example: ping was blocked but `curl` worked).
+
+### Final folder check
+```bash
+ls -l ~/internship/day6
+```
+Expected files: `network_info.txt`, `connectivity_tests.txt`, `example.html`, `example_wget.html`, `package_record.txt`, `network_worksheet.md`, `learning_log.md`, plus your screenshots.
+
+---
+
+## Mentor Check: be ready to explain
+
+1. What is the difference between an IP address and a MAC address?
+2. What does `default via` mean in `ip route`?
+3. If `ping 8.8.8.8` works but `ping google.com` fails, what is wrong?
+4. What does DNS do, and what is a TTL?
+5. What does `curl -I` return, and what does status 200 mean?
+6. Why use a package manager instead of downloading a random installer?
+7. What is the difference between `apt update` and `apt upgrade`?
+8. What is the difference between `remove` and `purge`?
+
+---
+
+## Cheat Sheet (one page summary)
+
+```bash
+# Network
+ip -br addr                  # my IPs
+ip route                     # my routes and gateway
+ping -c 4 <target>           # is it reachable?
+dig +short <name>            # name to IP
+curl -I <url>                # web server status
+
+# Packages (Ubuntu/Debian)
+sudo apt update              # refresh the list
+sudo apt install -y <pkg>    # install
+apt policy <pkg>             # version and source
+dpkg -l <pkg>                # is it installed?
+sudo apt remove -y <pkg>     # uninstall
+```

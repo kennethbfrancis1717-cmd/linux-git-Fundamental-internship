@@ -1,0 +1,17 @@
+Wed Dec  2 19:56:04 UTC 2026
+tree:
+  Installed: 2.3.1-1
+  Candidate: 2.3.1-1
+  Version table:
+ *** 2.3.1-1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+        100 /var/lib/dpkg/status
+
+tree v2.3.1 © 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro
+
++-- Desired=Unknown/Install/Remove/Purge/Hold
+|+- Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+||+ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||| Name           Version      Architecture Description
++++-==============-============-============-=============================================
+ii  tree           2.3.1-1      amd64        displays an indented directory tree, in color
