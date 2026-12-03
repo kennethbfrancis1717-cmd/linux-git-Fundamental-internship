@@ -1,0 +1,8 @@
+SUCCESS: backed up 3 file(s)
+From: testdata
+To:   /home/kenneth1717/internship/day7/backups/backup_2026-12-03_19-46-20
+exit code: 0
+total 12
+drwxr-xr-x 2 kenneth1717 kenneth1717 4096 Dec  3 19:44 backup_2026-12-03_19-44-50
+drwxr-xr-x 2 kenneth1717 kenneth1717 4096 Dec  3 19:45 backup_2026-12-03_19-45-14
+drwxr-xr-x 2 kenneth1717 kenneth1717 4096 Dec  3 19:46 backup_2026-12-03_19-46-20
