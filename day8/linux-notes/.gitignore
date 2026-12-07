@@ -1,0 +1,9 @@
+# Logs and temporary files
+*.log
+*.tmp
+
+# Generated backups
+backups/
+
+# Private files (never commit secrets)
+.env

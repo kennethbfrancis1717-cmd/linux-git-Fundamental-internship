@@ -1,0 +1,8 @@
+Created on Day 8.
+
+## Contents
+- notes/commands.md : command cheat sheet
+- scripts/health.sh : system health summary
+
+## Usage
+./scripts/health.sh
