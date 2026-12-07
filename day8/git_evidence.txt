@@ -1,0 +1,86 @@
+eb9ab54 Document project contents and usage in README
+722112d Health script: show logged-in users
+466e65d Add system health script
+1bec3f3 Add notes on useful Linux commands
+9ea2860 Add .gitignore for logs, temp files, backups and secrets
+bc42d40 Add creation note to README
+
+commit eb9ab5449c4f962b5d4a19e3917569793e67e684
+Author: Kenneth Francis <kennethbfrancis1717@gmail.com>
+Date:   Mon Dec 7 21:28:51 2026 +0000
+
+    Document project contents and usage in README
+
+ README.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+commit 722112d5ab350a28169caf2986c5f188596e5619
+Author: Kenneth Francis <kennethbfrancis1717@gmail.com>
+Date:   Mon Dec 7 21:27:37 2026 +0000
+
+    Health script: show logged-in users
+
+ scripts/health.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 466e65d3ac5b9fb133a6330fd79da229d62564e5
+Author: Kenneth Francis <kennethbfrancis1717@gmail.com>
+Date:   Mon Dec 7 21:26:40 2026 +0000
+
+    Add system health script
+
+ scripts/health.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 1bec3f312f3c02bdf55c55f6850e9ad02fc5ef95
+Author: Kenneth Francis <kennethbfrancis1717@gmail.com>
+Date:   Mon Dec 7 21:24:22 2026 +0000
+
+    Add notes on useful Linux commands
+
+ notes/commands.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+commit 9ea2860e481fd83ffff2adff8fe52f402121345e
+Author: Kenneth Francis <kennethbfrancis1717@gmail.com>
+Date:   Mon Dec 7 21:22:44 2026 +0000
+
+    Add .gitignore for logs, temp files, backups and secrets
+
+ .env            | 1 +
+ .gitignore      | 9 +++++++++
+ backups/old.txt | 1 +
+ debug.log       | 1 +
+ notes.tmp       | 1 +
+ 5 files changed, 13 insertions(+)
+
+commit bc42d4086e33a3f6859c0d773b7c27f163c4941c
+Author: Kenneth Francis <kennethbfrancis1717@gmail.com>
+Date:   Mon Dec 7 21:14:23 2026 +0000
+
+    Add creation note to README
+
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+On branch main
+nothing to commit, working tree clean
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Generated backups
+backups/
+
+# Private files (never commit secrets)
+.env
+
+.env
+.gitignore
+README.md
+backups/old.txt
+debug.log
+notes.tmp
+notes/commands.md
+scripts/health.sh
