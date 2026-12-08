@@ -3,3 +3,4 @@
 - chmod : change permissions
 - ps aux : show processes
 - df -h : disk space
+- uptime : load average
