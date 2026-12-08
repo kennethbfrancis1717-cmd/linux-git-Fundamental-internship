@@ -6,3 +6,4 @@ Created on Day 8.
 
 ## Usage
 ./scripts/health.sh
+- scripts/greet.sh : greets the user
