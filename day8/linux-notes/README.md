@@ -1,4 +1,4 @@
-Created on Day 8.
+# Linux Notes - Main Edition
 
 ## Contents
 - notes/commands.md : command cheat sheet
