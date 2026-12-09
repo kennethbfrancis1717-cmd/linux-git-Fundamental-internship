@@ -7,3 +7,4 @@
 ## Usage
 ./scripts/health.sh
 - scripts/greet.sh : greets the user
+- scripts/disk_report.sh : warns when disk usage is above 80%
