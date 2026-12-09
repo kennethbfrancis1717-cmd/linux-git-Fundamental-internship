@@ -8,3 +8,5 @@
 =======
 - top : live process viewer
 >>>>>>> feature-notes
+- df -h : disk space per filesystem
+- du -sh : size of a folder
