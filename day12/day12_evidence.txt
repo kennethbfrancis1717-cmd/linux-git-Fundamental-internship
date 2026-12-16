@@ -1,0 +1,45 @@
+=== LOG ===
+* 7ee8d00 (HEAD -> main) Add precious work
+* 64f478d Revert "Update script"
+* bac4ec1 Update script
+* 44f0975 Ignore local config file
+* 07ebab9 Extra 2 (again)
+* 58f6af0 Extra 1
+* d4aace2 Revert "Add a bad line"
+* 4a2dc56 Add a bad line
+* 7574fbf Update notes
+* c363246 Add .gitignore
+* f1212e4 Add hello script
+* 7faf13f Add notes file
+* 218e7c4 Add README
+
+=== REFLOG ===
+7ee8d00 HEAD@{0}: reset: moving to HEAD@{1}
+64f478d HEAD@{1}: reset: moving to HEAD~1
+7ee8d00 HEAD@{2}: commit: Add precious work
+64f478d HEAD@{3}: revert: Revert "Update script"
+bac4ec1 HEAD@{4}: commit: Update script
+44f0975 HEAD@{5}: commit: Ignore local config file
+07ebab9 HEAD@{6}: reset: moving to HEAD@{1}
+58f6af0 HEAD@{7}: reset: moving to HEAD~1
+07ebab9 HEAD@{8}: commit: Extra 2 (again)
+58f6af0 HEAD@{9}: reset: moving to HEAD~1
+bf8e112 HEAD@{10}: commit: Extra 2 (recommitted)
+58f6af0 HEAD@{11}: reset: moving to HEAD~1
+733c7d6 HEAD@{12}: commit: Extra 2
+58f6af0 HEAD@{13}: commit: Extra 1
+d4aace2 HEAD@{14}: revert: Revert "Add a bad line"
+
+=== STATUS ===
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	recovery_worksheet.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+=== FILES ===
+.gitignore
+README.md
+notes.md
+script.sh
